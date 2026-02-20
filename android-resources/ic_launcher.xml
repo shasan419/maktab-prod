@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
+    <!--
+      Android Adaptive Icon layers.
+      Replace these with your actual PNG files after running: node generate-icons.js
+      Then copy icon-512.png to:
+        android/app/src/main/res/mipmap-xxxhdpi/ic_launcher_foreground.png
+        android/app/src/main/res/mipmap-xxxhdpi/ic_launcher_background.png
+    -->
+    <background android:drawable="@color/ic_launcher_background"/>
+    <foreground android:drawable="@mipmap/ic_launcher_foreground"/>
+</adaptive-icon>

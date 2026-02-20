@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard — Maktab</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body class="admin-body">
+
+  <!-- Top bar -->
+  <header class="admin-header">
+    <a href="/" class="admin-logo">🕌 Maktab</a>
+    <div class="admin-header-right">
+      <span class="admin-badge">Admin</span>
+      <button class="btn btn-sm btn-outline" onclick="logout()">Logout</button>
+    </div>
+  </header>
+
+  <main class="admin-container">
+    <h1 class="admin-title">Dashboard</h1>
+
+    <!-- ============ PRAYER TIMES ============ -->
+    <section class="admin-card">
+      <h2>🕐 Prayer Times</h2>
+      <form id="prayerForm" class="admin-form">
+        <div class="form-row">
+          <div class="form-group">
+            <label for="fajr">Fajr</label>
+            <input type="time" id="fajr" name="fajr" required />
+          </div>
+          <div class="form-group">
+            <label for="sunrise">Sunrise</label>
+            <input type="time" id="sunrise" name="sunrise" required />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="dhuhr">Dhuhr</label>
+            <input type="time" id="dhuhr" name="dhuhr" required />
+          </div>
+          <div class="form-group">
+            <label for="asr">Asr</label>
+            <input type="time" id="asr" name="asr" required />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="maghrib">Maghrib</label>
+            <input type="time" id="maghrib" name="maghrib" required />
+          </div>
+          <div class="form-group">
+            <label for="isha">Isha</label>
+            <input type="time" id="isha" name="isha" required />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="jumuah">Jumu'ah</label>
+            <input type="time" id="jumuah" name="jumuah" required />
+          </div>
+          <div class="form-group"></div>
+        </div>
+        <button type="submit" class="btn btn-primary">Save Prayer Times</button>
+        <span id="prayerMsg" class="save-msg"></span>
+      </form>
+    </section>
+
+    <!-- ============ RAMADAN ============ -->
+    <section class="admin-card">
+      <h2>🌙 Ramadan Settings</h2>
+      <form id="ramadanForm" class="admin-form">
+        <div class="form-row align-center">
+          <label class="toggle-label">
+            <input type="checkbox" id="ramadanEnabled" />
+            <span class="toggle-switch"></span>
+            <span>Ramadan Mode</span>
+          </label>
+        </div>
+        <div class="form-row" id="ramadanFields">
+          <div class="form-group">
+            <label for="sehriTime">Sehri (Suhoor)</label>
+            <input type="time" id="sehriTime" name="sehriTime" />
+          </div>
+          <div class="form-group">
+            <label for="iftarTime">Iftar</label>
+            <input type="time" id="iftarTime" name="iftarTime" />
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary">Save Ramadan Settings</button>
+        <span id="ramadanMsg" class="save-msg"></span>
+      </form>
+    </section>
+
+    <!-- ============ ANNOUNCEMENT ============ -->
+    <section class="admin-card">
+      <h2>📢 Announcement</h2>
+      <form id="announcementForm" class="admin-form">
+        <div class="form-group full">
+          <label for="announcement">Announcement text (leave empty to hide)</label>
+          <textarea id="announcement" name="announcement" rows="3"></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary">Update Announcement</button>
+        <span id="announceMsg" class="save-msg"></span>
+      </form>
+    </section>
+
+    <!-- ============ LIVE BROADCAST ============ -->
+    <section class="admin-card broadcast-admin-card">
+      <h2>📻 Live Azan Broadcast</h2>
+      <p class="admin-hint">Press the button below to start broadcasting Azan live from your microphone. All visitors on the homepage will hear it in real time.</p>
+
+      <div id="broadcastControls">
+        <button id="btnStartBroadcast" class="btn btn-broadcast-start" onclick="startBroadcast()">
+          🎙️  Start Broadcasting
+        </button>
+        <button id="btnStopBroadcast" class="btn btn-broadcast-stop hidden" onclick="stopBroadcast()">
+          ⏹  Stop Broadcasting
+        </button>
+      </div>
+
+      <div id="broadcastIndicator" class="broadcast-indicator hidden">
+        <div class="broadcast-dot live"></div>
+        <span>Broadcasting Live…</span>
+        <canvas id="adminVizCanvas" width="300" height="50"></canvas>
+      </div>
+    </section>
+
+    <!-- ============ CHANGE PASSWORD ============ -->
+    <section class="admin-card">
+      <h2>🔑 Change Password</h2>
+      <form id="passwordForm" class="admin-form">
+        <div class="form-group">
+          <label for="currentPassword">Current Password</label>
+          <input type="password" id="currentPassword" required />
+        </div>
+        <div class="form-group">
+          <label for="newPassword">New Password</label>
+          <input type="password" id="newPassword" required minlength="6" />
+        </div>
+        <button type="submit" class="btn btn-primary">Change Password</button>
+        <span id="passwordMsg" class="save-msg"></span>
+      </form>
+    </section>
+  </main>
+
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/js/admin.js"></script>
+</body>
+</html>

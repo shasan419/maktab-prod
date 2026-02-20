@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Maktab — Prayer Times & Live Azan</title>
+
+  <!-- PWA -->
+  <link rel="manifest" href="/manifest.json" />
+  <meta name="theme-color" content="#0d6b3d" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Maktab" />
+  <link rel="apple-touch-icon" href="/icons/icon-192.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/style.css" />
+</head>
+<body>
+
+  <!-- ============ HEADER ============ -->
+  <header class="hero">
+    <div class="hero-pattern"></div>
+    <div class="hero-content">
+      <div class="mosque-icon">🕌</div>
+      <h1 class="hero-title">Maktab</h1>
+      <p class="hero-subtitle" id="heroSubtitle">بِسْمِ اللَّهِ الرَّحْمَـٰنِ الرَّحِيمِ</p>
+
+      <!-- Dates -->
+      <div class="date-bar">
+        <span id="hijriDate" class="date-badge hijri">Loading…</span>
+        <span class="date-sep">•</span>
+        <span id="gregDate" class="date-badge greg">Loading…</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- ============ ANNOUNCEMENT ============ -->
+    <div id="announcementBar" class="announcement-bar hidden">
+      <span class="announce-icon">📢</span>
+      <span id="announcementText"></span>
+    </div>
+
+    <!-- ============ COUNTDOWN ============ -->
+    <section class="card countdown-card">
+      <div class="card-glow"></div>
+      <p class="countdown-label" id="countdownLabel">Next Prayer</p>
+      <h2 class="countdown-name" id="countdownName">—</h2>
+      <div class="countdown-timer" id="countdownTimer">
+        <div class="time-unit">
+          <span class="time-digit" id="cdHours">00</span>
+          <span class="time-label">Hours</span>
+        </div>
+        <span class="time-colon">:</span>
+        <div class="time-unit">
+          <span class="time-digit" id="cdMinutes">00</span>
+          <span class="time-label">Minutes</span>
+        </div>
+        <span class="time-colon">:</span>
+        <div class="time-unit">
+          <span class="time-digit" id="cdSeconds">00</span>
+          <span class="time-label">Seconds</span>
+        </div>
+      </div>
+      <div class="countdown-progress">
+        <div class="progress-bar" id="progressBar"></div>
+      </div>
+    </section>
+
+    <!-- ============ PRAYER TIMES ============ -->
+    <section class="card">
+      <h2 class="card-title"><span class="icon">🕐</span> Prayer Times</h2>
+      <div class="prayer-grid" id="prayerGrid">
+        <!-- filled by JS -->
+      </div>
+      <p class="updated-at" id="prayerUpdated"></p>
+    </section>
+
+    <!-- ============ RAMADAN ============ -->
+    <section class="card" id="ramadanCard" style="display:none">
+      <h2 class="card-title"><span class="icon">🌙</span> Ramadan Timings</h2>
+      <div class="ramadan-grid">
+        <div class="ramadan-item sehri">
+          <span class="ramadan-label">Sehri (Suhoor)</span>
+          <span class="ramadan-time" id="sehriTime">—</span>
+        </div>
+        <div class="ramadan-item iftar">
+          <span class="ramadan-label">Iftar</span>
+          <span class="ramadan-time" id="iftarTime">—</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ LIVE AZAN ============ -->
+    <section class="card broadcast-card" id="broadcastCard">
+      <h2 class="card-title"><span class="icon">📻</span> Live Azan Broadcast</h2>
+
+      <div id="broadcastOff" class="broadcast-status">
+        <div class="broadcast-dot offline"></div>
+        <span>No broadcast right now</span>
+      </div>
+
+      <div id="broadcastOn" class="broadcast-status hidden">
+        <div class="broadcast-dot live"></div>
+        <span>Live — Azan is being broadcast</span>
+      </div>
+
+      <button id="btnListen" class="btn btn-listen hidden" onclick="toggleListen()">
+        ▶  Listen
+      </button>
+      <button id="btnStop" class="btn btn-stop hidden" onclick="toggleListen()">
+        ⏹  Stop Listening
+      </button>
+
+      <div id="audioVisualizer" class="visualizer hidden">
+        <canvas id="vizCanvas" width="300" height="60"></canvas>
+      </div>
+    </section>
+
+    <!-- ============ JUMUAH ============ -->
+    <section class="card jumuah-card">
+      <h2 class="card-title"><span class="icon">🕋</span> Jumu'ah Prayer</h2>
+      <p class="jumuah-time" id="jumuahTime">—</p>
+    </section>
+
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer">
+    <p>© <span id="footerYear"></span> Maktab &nbsp;|&nbsp; <a href="/login">Admin Login</a></p>
+  </footer>
+
+  <!-- Socket.IO client (served by the server automatically) -->
+  <script src="/socket.io/socket.io.js"></script>
+  <script src="/js/main.js"></script>
+
+  <!-- Register Service Worker for PWA -->
+  <script>
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.register('/sw.js')
+        .then(reg => console.log('SW registered', reg.scope))
+        .catch(err => console.warn('SW registration failed', err));
+    }
+  </script>
+</body>
+</html>
