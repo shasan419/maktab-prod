@@ -23,7 +23,11 @@ let bufferQueue  = [];
 // the server URL is injected by Capacitor config. Otherwise connect to
 // the same origin the page was served from.
 const isCapacitor = typeof window.Capacitor !== 'undefined';
-const socket = io();
+const socket = io({
+  // Enable binary handling
+  binary: true,
+  transports: ['websocket', 'polling']
+});
 
 // Keep screen awake during broadcast (Capacitor only)
 async function requestWakeLock() {
@@ -312,6 +316,12 @@ function useFallback() {
 socket.on('audio-chunk', (chunk) => {
   if (!listening) return;
 
+  // Ensure we have a valid audio element
+  if (!audioEl) {
+    console.warn('Audio element not initialized');
+    return;
+  }
+
   if (fallbackMode) {
     // Play each chunk as a tiny audio blob
     const blob = new Blob([chunk], { type: 'audio/webm; codecs=opus' });
@@ -321,11 +331,22 @@ socket.on('audio-chunk', (chunk) => {
     return;
   }
 
+  // MSE path - ensure MediaSource is ready
+  if (!mediaSource || mediaSource.readyState !== 'open') {
+    console.warn('MediaSource not ready, queuing chunk');
+    bufferQueue.push(new Uint8Array(chunk));
+    return;
+  }
+
   // MSE path
   const data = new Uint8Array(chunk);
   if (sourceBuffer && !sourceBuffer.updating) {
-    try { sourceBuffer.appendBuffer(data); }
-    catch { bufferQueue.push(data); }
+    try { 
+      sourceBuffer.appendBuffer(data); 
+    } catch (e) {
+      console.warn('SourceBuffer append error:', e);
+      bufferQueue.push(data);
+    }
   } else {
     bufferQueue.push(data);
   }

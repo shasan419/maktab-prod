@@ -13,7 +13,14 @@ const store   = require('./store');
 
 const app    = express();
 const server = http.createServer(app);
-const io     = new Server(server);
+const io = new Server(server, {
+  cors: {
+    origin: "*",
+    methods: ["GET", "POST"]
+  },
+  // Ensure binary data is handled correctly
+  perMessageDeflate: false
+});
 
 const PORT = process.env.PORT || 3000;
 const SESSION_SECRET = process.env.SESSION_SECRET || 'maktab-secret-key-change-in-prod';

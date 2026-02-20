@@ -5,7 +5,11 @@
  *  • Change password
  */
 
-const socket = io();
+const socket = io({
+  // Enable binary handling
+  binary: true,
+  transports: ['websocket', 'polling']
+});
 
 /* ================================================================ */
 /*  Auth guard — redirect if not logged in                           */
